@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>访问 Threader 演示站</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      color: #172820;
+      background: #f4f6f2;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 360px);
+      padding: 32px;
+      border: 1px solid #dce5dd;
+      border-radius: 16px;
+      background: #fff;
+    }
+    h1 { margin: 0 0 24px; font-size: 24px; }
+    label { display: block; margin-bottom: 6px; }
+    input, button { display: block; width: 100%; padding: 11px 14px; border-radius: 8px; font: inherit; }
+    input { border: 1px solid #77887f; }
+    button { border: 0; background: #1a513b; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .65; }
+    #status { min-height: 1.5em; margin: 6px 0 12px; color: #a62b21; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>访问 Threader 演示站</h1>
+    <form id="login" method="post" action="/_threader/session">
+      <label for="pin">四位 PIN 码</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password"
+             pattern="[0-9]{4}" minlength="4" maxlength="4" required aria-describedby="status">
+      <p id="status" role="status"></p>
+      <button type="submit">进入演示站</button>
+    </form>
+    <noscript>请启用 JavaScript 后输入 PIN 码。</noscript>
+  </main>
+  <script>
+    const form = document.getElementById("login");
+    const pin = document.getElementById("pin");
+    const status = document.getElementById("status");
+    const button = form.querySelector("button");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = "";
+      let verified = false;
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "X-Threader-Pin": pin.value }
+        });
+        if (response.status === 204) {
+          verified = true;
+          location.reload();
+        } else if (response.status === 401) {
+          status.textContent = "PIN 码不正确，请重试。";
+        } else if (response.status === 429) {
+          status.textContent = "尝试次数过多，请稍后再试。";
+        } else {
+          status.textContent = "暂时无法验证，请重试。";
+        }
+      } catch {
+        status.textContent = "暂时无法验证，请重试。";
+      } finally {
+        if (!verified) {
+          button.disabled = false;
+          pin.focus();
+          pin.select();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

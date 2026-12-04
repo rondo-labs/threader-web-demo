@@ -1,6 +1,6 @@
 # Threader Web Demo
 
-给俱乐部教练组和分析师看的演示站：用 2026 赛季中超、中甲、中乙的 Opta 事件数据，加上焦点球队的全场比赛视频，展示 Threader 的比赛与战术分析。部署在 `threader.matchmate.chat`，公开只读，不让搜索引擎收录。
+给俱乐部教练组和分析师看的演示站：用 2026 赛季中超、中甲、中乙的 Opta 事件数据，加上焦点球队的全场比赛视频，展示 Threader 的比赛与战术分析。部署在 `threader.matchmate.chat`，启用 PIN 后可只读访问，不让搜索引擎收录。
 
 术语见 [GLOSSARY.md](GLOSSARY.md)，难以回头的决定见 [docs/adr/](docs/adr/)。
 
@@ -12,7 +12,7 @@
 | 数据       | 2026 赛季中超 240 场、中甲 240 场、中乙 359 场，来自 `opta-scraper` 的数据湖 |
 | 焦点球队   | 宁波队（中甲）、厦门飞鹭（中乙），各 30 场，都有整季全场视频可用               |
 | 视频       | 先上一支焦点球队的整季全场；视频与数据合计不超过 60 GB                         |
-| 访问       | 公开、只读，不让搜索引擎收录                                                   |
+| 访问       | 四位共享 PIN 验证、只读，不让搜索引擎收录                                       |
 | 设备与语言 | 电脑浏览器；界面、队名、人名全部中文                                           |
 | 问答       | DeepSeek，与 threader-desktop 用同一个 API                                     |
 
@@ -60,6 +60,8 @@
 
 代码变了先在服务器上 `git pull`。
 
+首次启用 PIN 时，服务器管理员运行 `sudo bash ~/threader-web-demo/deploy/install-pin.sh`，按提示输入指定的四位 PIN。脚本检查配置后重新加载 nginx。PIN 和随机会话凭证保存在服务器的 `/etc/nginx/threader-pin/credentials.conf`。数据和网页的日常发布仍按上述两步进行。发布后默认检查匿名访问是否被拦截，设置 `THREADER_PIN` 可同时检查验证后的访问和视频跳播。
+
 ## 视觉
 
 配色、字体和球场图的画法按 Threader 设计系统：[https://claude.ai/artifact/4p5idvHEVoDDwvCmDWL2VL](https://claude.ai/artifact/4p5idvHEVoDDwvCmDWL2VL)
@@ -77,8 +79,8 @@ cd ../pipeline && uv run pytest   # 9/19 的全部读数和存好的结果一致
 
 - 数据：`pipeline/threader_demo/match_analysis/`，每章一个模块，口径见 [docs/match-analysis.md](docs/match-analysis.md)。`season.py` 把每场的读数按球队加成赛季读数（整季、主场、客场、最近 5 场），并按各联赛的赛制算积分榜：中乙预赛分北区、南区，决赛阶段分冲甲组、保级A组、保级B组，预赛积分带入；同分先比相互间比赛的积分、净胜球、进球，再比全部比赛的净胜球、进球。`players.py` 把每场的读数按做动作的球员拆开，按阵型位置算出每个人在每个位置的分钟，再加上阵容文件里的资料，写出球员页的数据（`site-data/players/`）和球队页的阵容，口径见 [docs/players.md](docs/players.md)。`ask_examples.py` 生成首页的示例回答。`site.py` 给每场比赛写比赛页；焦点球队（现在是厦门飞鹭）的比赛页默认从它的角度打开，首页示例回答也围绕它。跑完会写 `data/names/missing-on-site.csv`，列出站上显示、但还没有中文名的球员（页面上先用 Opta 的名字）。
 - 视频：`uv run python -m threader_demo.video_publish <match_id>` 按 `data/video-sync.json` 的四个对时点剪掉赛前、中场和赛后，转成 720p、约 2 Mbps、2 秒关键帧，写到 `media/<match_id>.mp4`。发布文件里的对时点由剪辑位置算出，不另存。只有这个文件存在，那场比赛才算有视频。
-- 访问：网站是一个静态目录，知道网址就能打开，没有访问凭证（[ADR 0002](docs/adr/0002-public-read-only.md)）。每个页面地址（`teams/`、`team/<id>/`、`match/<id>/` 等，清单在 `site-data/pages.txt`）下放一份页面，所以链接不需要 nginx 改写。
-- 本机按正式方式试：`deploy/local-test.sh`（要 Docker）照服务器的做法发布到 `.publish-local/`，用和服务器一样的 nginx 1.24 静态配置在 http://localhost:8088 起站。
+- 访问：正式站点由 nginx 验证 PIN，保护页面、静态资源、数据和视频。验证后浏览器会保留当前会话，直接打开的子页面也会在验证后继续加载。每个页面地址（`teams/`、`team/<id>/`、`match/<id>/` 等，清单在 `site-data/pages.txt`）下放一份页面，所以链接不需要 nginx 改写。
+- 本机试发布：`deploy/local-test.sh`（要 Docker）发布到 `.publish-local/`，用 nginx 1.24 在 http://localhost:8088 提供静态页面。
 - 字体：拉丁字体随站点发布（`@fontsource`），中文用系统字体；Google Fonts 在大陆打不开。
 
 ## 待定
