@@ -10,7 +10,8 @@ knows it; the analysis pipeline and the cut both call it.
 
     cd pipeline && uv run python -m threader_demo.video_publish 1p2hk9rohal69v3gav7y11nh0
 
-Source folder: FEILU_VIDEO_DIR (default ~/Dev/threader-test/飞鹭demo).
+Source recordings: the `file` of each entry in data/video-sync.json, relative to THREADER_VIDEO_ROOT
+(default ~/Dev/threader-test).
 Output: THREADER_MEDIA_DIR (default media/ in the repo; ~/videos on the server), laid out like the
 lake's events: <competition_slug>/<date>_<home>_<score>_<away>.mp4.
 """
@@ -66,8 +67,8 @@ def media_dir() -> Path:
     return local if local.is_dir() else Path.home() / "videos"
 
 
-def source_dir() -> Path:
-    return Path(os.environ.get("FEILU_VIDEO_DIR", Path.home() / "Dev" / "threader-test" / "飞鹭demo"))
+def source_root() -> Path:
+    return Path(os.environ.get("THREADER_VIDEO_ROOT", Path.home() / "Dev" / "threader-test"))
 
 
 def relative_path(match_id: str) -> str:
@@ -107,9 +108,9 @@ def publish(match_id: str) -> Path:
     entry = sync_entry(match_id)
     if not entry:
         raise SystemExit(f"{match_id} has no anchors in {SYNC_FILE.name}")
-    src = source_dir() / entry["file"]
+    src = source_root() / entry["file"]
     if not src.is_file():
-        raise SystemExit(f"找不到视频：{src}（用 FEILU_VIDEO_DIR 指定目录）")
+        raise SystemExit(f"找不到视频：{src}（用 THREADER_VIDEO_ROOT 指定源视频的根目录）")
     out = published_path(match_id)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".part.mp4")

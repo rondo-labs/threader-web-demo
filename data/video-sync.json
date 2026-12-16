@@ -1,12 +1,52 @@
 {
   "1p2hk9rohal69v3gav7y11nh0": {
     "label": "2026-09-19 厦门飞鹭 3–0 北京理工",
-    "file": "厦门飞鹭 VS 北京理工.mp4",
+    "file": "飞鹭demo/厦门飞鹭 VS 北京理工.mp4",
     "confirmedBy": "用户逐帧确认，2026-11-12",
     "fps": 25,
     "anchors": {
       "1": { "startFrame": 8230, "endFrame": 78826, "start": 329.233, "end": 3153.073 },
       "2": { "startFrame": 101830, "endFrame": 173846, "start": 4073.233, "end": 6953.93 }
+    }
+  },
+  "brw5iin2njyre9astfkc1bvo4": {
+    "label": "2026-06-13 兰州陇原竞技 0–0 山西崇德荣海",
+    "file": "20260613_Lanzhou_Longyuan_0_0_Shanxi_Chongde_Ronghai/20260613_Lanzhou_Longyuan_0_0_Shanxi_Chongde_Ronghai.mp4",
+    "confirmedBy": "逐帧核对开球与终场事件，2026-12-16；.threader 的哨声对时点作初值，上半场开始改到球被踢出（原 361.464），下半场结束按门将最后一脚出球对到 Opta 的结束时间（原 7186.260）",
+    "fps": 25,
+    "anchors": {
+      "1": { "startFrame": 9056, "endFrame": 81225, "start": 362.25, "end": 3249.0 },
+      "2": { "startFrame": 103557, "endFrame": 179702, "start": 4142.29, "end": 7188.1 }
+    }
+  },
+  "c643g1phxoicy7b9qpovskg0k": {
+    "label": "2026-06-28 山东泰山B队 1–0 山西崇德荣海",
+    "file": "20260628_Shandong_Taishan_II_1_0_Shanxi_Chongde_Ronghai/20260628_Shandong_Taishan_II_1_0_Shanxi_Chongde_Ronghai.mp4",
+    "confirmedBy": "逐帧核对开球、进球与终场前最后一脚出球，2026-12-16（.threader 里没有对时点）",
+    "fps": 25,
+    "anchors": {
+      "1": { "startFrame": 7777, "endFrame": 80622, "start": 311.08, "end": 3224.89 },
+      "2": { "startFrame": 103342, "endFrame": 177018, "start": 4133.66, "end": 7080.7 }
+    }
+  },
+  "ckceamswpz88ohxcu8f6b8j6c": {
+    "label": "2026-07-19 大连英博B队 1–2 山西崇德荣海",
+    "file": "20260719_Dalian_Yingbo_II_1_2_Shanxi_Chongde_Ronghai/20260719_Dalian_Yingbo_II_1_2_Shanxi_Chongde_Ronghai.mp4",
+    "confirmedBy": "逐帧核对开球、进球与终场前门将拿球，2026-12-16（.threader 里没有对时点）",
+    "fps": 25,
+    "anchors": {
+      "1": { "startFrame": 8760, "endFrame": 81622, "start": 350.4, "end": 3264.9 },
+      "2": { "startFrame": 103670, "endFrame": 179260, "start": 4146.8, "end": 7170.4 }
+    }
+  },
+  "cd1b49wv0cwo536796z0rs8pg": {
+    "label": "2026-08-05 上海海港B队 0–1 山西崇德荣海",
+    "file": "20260805_Shanghai_Port_II_0_1_Shanxi_Chongde_Ronghai/20260805_Shanghai_Port_II_0_1_Shanxi_Chongde_Ronghai.mp4",
+    "confirmedBy": "逐帧核对开球与进球，结束按画面计时推算，2026-12-16（.threader 里没有对时点）",
+    "fps": 30,
+    "anchors": {
+      "1": { "startFrame": 10321, "endFrame": 97578, "start": 344.02, "end": 3252.6 },
+      "2": { "startFrame": 126652, "endFrame": 217340, "start": 4221.75, "end": 7244.67 }
     }
   }
 }
